@@ -1,0 +1,23 @@
+[agent]
+endpoint_id = "auto"
+log_level = "info"
+log_path = "C:\\ProgramData\\BPDS\\logs\\agent.log"
+collection_interval_ms = 1000
+
+[kafka]
+brokers = ["localhost:9092"]
+topic = "process-events"
+use_tls = false
+compression = "zstd"
+batch_size = 1000
+
+[etw]
+enabled_providers = [
+    "Microsoft-Windows-Kernel-Process",
+]
+filter_system_processes = true
+
+[monitoring]
+metrics_enabled = true
+metrics_port = 9090
+health_check_port = 8080
